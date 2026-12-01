@@ -1,0 +1,66 @@
+Loaded cached 1989 rows from /home/hatch/workspace/research-projects/portfolio-risk-modelling/data/prices.csv
+Price range: 2019-01-02 to 2026-11-30, 1989 trading days, 7 assets
+Total return (price, div/split-adjusted) 2019-01-02 -> 2026-11-30:
+  SPY  S&P 500 (US large cap)       +228.3%
+  QQQ  Nasdaq-100                   +345.5%
+  EFA  Developed markets ex-US      +114.9%
+  EEM  Emerging markets             +80.3%
+  AGG  US aggregate bonds           +13.8%
+  GLD  Gold                         +173.8%
+  VNQ  US REITs                     +74.4%
+Daily log returns: 1988 rows
+Rebalances: 82 (first 2020-01-03, last 2026-10-12)
+
+[sample] OOS 1722 days: ann ret +1.54%, ann vol 6.38%, Sharpe(rf=0) 0.24, max DD 20.08%, VaR95 -0.59%, Frob err 1.209, turnover 0.043
+
+[ledoit-wolf] OOS 1722 days: ann ret +2.97%, ann vol 6.79%, Sharpe(rf=0) 0.44, max DD 20.88%, VaR95 -0.63%, Frob err 1.146, turnover 0.061
+
+[equal-weight] OOS 1722 days: ann ret +9.36%, ann vol 15.19%, Sharpe(rf=0) 0.62, max DD 27.07%, VaR95 -1.35%, Frob err nan, turnover 0.000
+
+Regime 2020 — COVID crash & rebound:
+  sample       n=252 ret +6.34% vol 8.97% Sharpe +0.71 maxDD 11.28% VaR95 -0.43% Frob 2.358
+  ledoit-wolf  n=252 ret +8.89% vol 10.05% Sharpe +0.88 maxDD 11.93% VaR95 -0.60% Frob 2.193
+  equal-weight n=252 ret +14.08% vol 24.91% Sharpe +0.57 maxDD 27.07% VaR95 -2.02% Frob nan
+
+Regime 2021:
+  sample       n=252 ret -1.81% vol 3.50% Sharpe -0.52 maxDD 3.98% VaR95 -0.39% Frob 1.586
+  ledoit-wolf  n=252 ret -1.69% vol 3.74% Sharpe -0.45 maxDD 4.80% VaR95 -0.44% Frob 1.498
+  equal-weight n=252 ret +12.09% vol 9.92% Sharpe +1.22 maxDD 5.51% VaR95 -0.98% Frob nan
+
+Regime 2022 — rate-hike bear market:
+  sample       n=251 ret -15.01% vol 8.05% Sharpe -1.87 maxDD 17.70% VaR95 -0.87% Frob 0.564
+  ledoit-wolf  n=251 ret -15.16% vol 8.16% Sharpe -1.86 maxDD 18.12% VaR95 -0.89% Frob 0.565
+  equal-weight n=251 ret -20.54% vol 17.68% Sharpe -1.16 maxDD 26.11% VaR95 -1.80% Frob nan
+
+Regime 2023:
+  sample       n=250 ret +6.59% vol 7.33% Sharpe +0.90 maxDD 7.07% VaR95 -0.72% Frob 1.223
+  ledoit-wolf  n=250 ret +7.00% vol 7.32% Sharpe +0.96 maxDD 6.80% VaR95 -0.70% Frob 1.183
+  equal-weight n=250 ret +17.43% vol 10.61% Sharpe +1.64 maxDD 9.18% VaR95 -1.02% Frob nan
+
+Regime 2024:
+  sample       n=252 ret +5.91% vol 5.41% Sharpe +1.09 maxDD 2.67% VaR95 -0.53% Frob 0.627
+  ledoit-wolf  n=252 ret +6.89% vol 5.50% Sharpe +1.25 maxDD 2.53% VaR95 -0.52% Frob 0.616
+  equal-weight n=252 ret +12.05% vol 10.06% Sharpe +1.20 maxDD 5.57% VaR95 -1.01% Frob nan
+
+Regime 2025:
+  sample       n=250 ret +8.15% vol 4.63% Sharpe +1.76 maxDD 2.35% VaR95 -0.39% Frob 1.392
+  ledoit-wolf  n=250 ret +11.59% vol 5.05% Sharpe +2.30 maxDD 2.64% VaR95 -0.43% Frob 1.267
+  equal-weight n=250 ret +21.78% vol 12.68% Sharpe +1.72 maxDD 11.61% VaR95 -1.06% Frob nan
+
+Regime 2026 (to 30 Nov):
+  sample       n=215 ret +0.49% vol 4.34% Sharpe +0.11 maxDD 4.86% VaR95 -0.43% Frob 0.614
+  ledoit-wolf  n=215 ret +3.32% vol 5.34% Sharpe +0.62 maxDD 4.41% VaR95 -0.55% Frob 0.611
+  equal-weight n=215 ret +8.53% vol 14.36% Sharpe +0.59 maxDD 9.27% VaR95 -1.57% Frob nan
+
+SPY realised annualised vol by year: 2020: 33.6%, 2021: 13.0%, 2022: 24.3%, 2023: 13.1%, 2024: 12.6%, 2025: 19.3%, 2026: 15.5%
+Mean weights [sample]: SPY 0.04, QQQ 0.01, EFA 0.02, EEM 0.01, AGG 0.90, GLD 0.03, VNQ 0.00
+Mean weights [ledoit-wolf]: SPY 0.06, QQQ 0.01, EFA 0.02, EEM 0.02, AGG 0.82, GLD 0.07, VNQ 0.00
+Mean weights [equal-weight]: SPY 0.14, QQQ 0.14, EFA 0.14, EEM 0.14, AGG 0.14, GLD 0.14, VNQ 0.14
+
+Saved /home/hatch/workspace/research-projects/portfolio-risk-modelling/results/metrics.json
+Saved /home/hatch/workspace/research-projects/portfolio-risk-modelling/results/per_regime.csv
+
+HEADLINE (overall, out-of-sample):
+  ann vol — sample 6.38%, ledoit-wolf 6.79%, equal-weight 15.19%
+  max DD  — sample 20.08%, ledoit-wolf 20.88%, equal-weight 27.07%
+  Frobenius err — sample 1.209, ledoit-wolf 1.146

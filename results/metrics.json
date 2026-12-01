@@ -1,0 +1,371 @@
+{
+  "research_question": "How robust are covariance estimators across regime changes?",
+  "universe": {
+    "SPY": "S&P 500 (US large cap)",
+    "QQQ": "Nasdaq-100",
+    "EFA": "Developed markets ex-US",
+    "EEM": "Emerging markets",
+    "AGG": "US aggregate bonds",
+    "GLD": "Gold",
+    "VNQ": "US REITs"
+  },
+  "data": {
+    "source": "Yahoo Finance via yfinance (free, no key)",
+    "adjusted": "split- and dividend-adjusted closes (auto_adjust=True)",
+    "start": "2019-01-02",
+    "end": "2026-11-30",
+    "n_trading_days": 1989,
+    "tickers": [
+      "SPY",
+      "QQQ",
+      "EFA",
+      "EEM",
+      "AGG",
+      "GLD",
+      "VNQ"
+    ]
+  },
+  "protocol": {
+    "estimation_window_days": 252,
+    "holding_days": 21,
+    "n_rebalances": 82,
+    "first_rebalance": "2020-01-03",
+    "last_rebalance": "2026-10-12",
+    "constraints": "long-only, fully invested (weights sum to 1)",
+    "risk_free_rate_for_sharpe": 0.0,
+    "note": "All metrics are out-of-sample: weights are computed only on the trailing 252 days and applied to the next 21 unseen days."
+  },
+  "overall": {
+    "sample": {
+      "n_days": 1722,
+      "ann_return": 0.015408704430504794,
+      "ann_vol": 0.06376100239257262,
+      "sharpe_rf0": 0.24166345967452543,
+      "max_drawdown": 0.2007778921720417,
+      "var95_daily": -0.005860281461340103,
+      "cvar95_daily": -0.009195773531206344,
+      "mean_rel_frobenius_error": 1.2091307179726718,
+      "mean_turnover_per_rebalance": 0.04275437989718127,
+      "mean_effective_n_bets": 1.2370723242647572,
+      "mean_max_weight": 0.899410313522701
+    },
+    "ledoit-wolf": {
+      "n_days": 1722,
+      "ann_return": 0.02965483083751614,
+      "ann_vol": 0.06791635978176663,
+      "sharpe_rf0": 0.43663751904261383,
+      "max_drawdown": 0.20883969055273785,
+      "var95_daily": -0.0062514113769017,
+      "cvar95_daily": -0.009784784753554808,
+      "mean_rel_frobenius_error": 1.1460973847896954,
+      "mean_turnover_per_rebalance": 0.061193504113391056,
+      "mean_effective_n_bets": 1.4716314654375309,
+      "mean_max_weight": 0.8184051500211894
+    },
+    "equal-weight": {
+      "n_days": 1722,
+      "ann_return": 0.09358480428816236,
+      "ann_vol": 0.15194978787202384,
+      "sharpe_rf0": 0.6158929577906485,
+      "max_drawdown": 0.2706705856965693,
+      "var95_daily": -0.013484424962265292,
+      "cvar95_daily": -0.022514477141791223,
+      "mean_rel_frobenius_error": NaN,
+      "mean_turnover_per_rebalance": 0.0,
+      "mean_effective_n_bets": 7.0,
+      "mean_max_weight": 0.1428571428571428
+    }
+  },
+  "per_regime": [
+    {
+      "year": 2020,
+      "strategy": "sample",
+      "n_days": 252,
+      "ann_return": 0.06344164798250967,
+      "ann_vol": 0.08970220384568472,
+      "sharpe_rf0": 0.7072473725578554,
+      "max_drawdown": 0.112800802224989,
+      "var95_daily": -0.00430566190455512,
+      "cvar95_daily": -0.014075486337291847,
+      "mean_rel_frobenius_error": 2.3575610546041954
+    },
+    {
+      "year": 2020,
+      "strategy": "ledoit-wolf",
+      "n_days": 252,
+      "ann_return": 0.08887196946499198,
+      "ann_vol": 0.1004898557164764,
+      "sharpe_rf0": 0.884387472062222,
+      "max_drawdown": 0.11934625887443744,
+      "var95_daily": -0.006025013535630936,
+      "cvar95_daily": -0.01653016328386346,
+      "mean_rel_frobenius_error": 2.1933512303575875
+    },
+    {
+      "year": 2020,
+      "strategy": "equal-weight",
+      "n_days": 252,
+      "ann_return": 0.1408297777595957,
+      "ann_vol": 0.2491383464873473,
+      "sharpe_rf0": 0.5652673694964411,
+      "max_drawdown": 0.2706705856965693,
+      "var95_daily": -0.020207352508615,
+      "cvar95_daily": -0.04224601644036268,
+      "mean_rel_frobenius_error": NaN
+    },
+    {
+      "year": 2021,
+      "strategy": "sample",
+      "n_days": 252,
+      "ann_return": -0.018072895371632047,
+      "ann_vol": 0.03497337394898126,
+      "sharpe_rf0": -0.516761562610361,
+      "max_drawdown": 0.03981534365202102,
+      "var95_daily": -0.003851436564805634,
+      "cvar95_daily": -0.005359392104783296,
+      "mean_rel_frobenius_error": 1.5860767825268984
+    },
+    {
+      "year": 2021,
+      "strategy": "ledoit-wolf",
+      "n_days": 252,
+      "ann_return": -0.016919315898553583,
+      "ann_vol": 0.03744877026910472,
+      "sharpe_rf0": -0.4517989716877844,
+      "max_drawdown": 0.04799447936652549,
+      "var95_daily": -0.004355895419735499,
+      "cvar95_daily": -0.006003443958592374,
+      "mean_rel_frobenius_error": 1.4975749245213954
+    },
+    {
+      "year": 2021,
+      "strategy": "equal-weight",
+      "n_days": 252,
+      "ann_return": 0.12090420202208803,
+      "ann_vol": 0.09923427842525342,
+      "sharpe_rf0": 1.2183713525277167,
+      "max_drawdown": 0.05511890641273349,
+      "var95_daily": -0.009840625879373273,
+      "cvar95_daily": -0.014066434576019913,
+      "mean_rel_frobenius_error": NaN
+    },
+    {
+      "year": 2022,
+      "strategy": "sample",
+      "n_days": 251,
+      "ann_return": -0.15013178890019077,
+      "ann_vol": 0.08049294985638525,
+      "sharpe_rf0": -1.8651545156197464,
+      "max_drawdown": 0.1770434141720207,
+      "var95_daily": -0.008688856804803073,
+      "cvar95_daily": -0.01084855336984698,
+      "mean_rel_frobenius_error": 0.5638189332288156
+    },
+    {
+      "year": 2022,
+      "strategy": "ledoit-wolf",
+      "n_days": 251,
+      "ann_return": -0.15157683620295936,
+      "ann_vol": 0.08157324775602941,
+      "sharpe_rf0": -1.8581684605263948,
+      "max_drawdown": 0.18117497961827517,
+      "var95_daily": -0.00889831468489823,
+      "cvar95_daily": -0.010870756926815852,
+      "mean_rel_frobenius_error": 0.5653159336914643
+    },
+    {
+      "year": 2022,
+      "strategy": "equal-weight",
+      "n_days": 251,
+      "ann_return": -0.20539742067466185,
+      "ann_vol": 0.17675561526711134,
+      "sharpe_rf0": -1.1620418415803497,
+      "max_drawdown": 0.26106669601969046,
+      "var95_daily": -0.0179673894882732,
+      "cvar95_daily": -0.023710683759517112,
+      "mean_rel_frobenius_error": NaN
+    },
+    {
+      "year": 2023,
+      "strategy": "sample",
+      "n_days": 250,
+      "ann_return": 0.06590607251000558,
+      "ann_vol": 0.07330851334197218,
+      "sharpe_rf0": 0.8990234490578818,
+      "max_drawdown": 0.07067178013452387,
+      "var95_daily": -0.007194897931554804,
+      "cvar95_daily": -0.008665213788035926,
+      "mean_rel_frobenius_error": 1.2234079194071363
+    },
+    {
+      "year": 2023,
+      "strategy": "ledoit-wolf",
+      "n_days": 250,
+      "ann_return": 0.07004020426293256,
+      "ann_vol": 0.07320471805103243,
+      "sharpe_rf0": 0.9567717235671364,
+      "max_drawdown": 0.06800895158557528,
+      "var95_daily": -0.007045095921592193,
+      "cvar95_daily": -0.008656661995953793,
+      "mean_rel_frobenius_error": 1.1825659278665015
+    },
+    {
+      "year": 2023,
+      "strategy": "equal-weight",
+      "n_days": 250,
+      "ann_return": 0.17432955796172217,
+      "ann_vol": 0.1060545963172435,
+      "sharpe_rf0": 1.6437718308808253,
+      "max_drawdown": 0.0918042060109216,
+      "var95_daily": -0.010185181070635905,
+      "cvar95_daily": -0.013034354561374703,
+      "mean_rel_frobenius_error": NaN
+    },
+    {
+      "year": 2024,
+      "strategy": "sample",
+      "n_days": 252,
+      "ann_return": 0.05907534160601836,
+      "ann_vol": 0.05408764462184282,
+      "sharpe_rf0": 1.092215089398833,
+      "max_drawdown": 0.026693500458840162,
+      "var95_daily": -0.0052759698927699545,
+      "cvar95_daily": -0.0076030774811942465,
+      "mean_rel_frobenius_error": 0.6272682937654274
+    },
+    {
+      "year": 2024,
+      "strategy": "ledoit-wolf",
+      "n_days": 252,
+      "ann_return": 0.06889584228502815,
+      "ann_vol": 0.05502193005683718,
+      "sharpe_rf0": 1.2521524093004253,
+      "max_drawdown": 0.025349014317704442,
+      "var95_daily": -0.005162781084894492,
+      "cvar95_daily": -0.007791848941036344,
+      "mean_rel_frobenius_error": 0.6161487610368995
+    },
+    {
+      "year": 2024,
+      "strategy": "equal-weight",
+      "n_days": 252,
+      "ann_return": 0.12049578002044718,
+      "ann_vol": 0.10063532794455976,
+      "sharpe_rf0": 1.1973506966343728,
+      "max_drawdown": 0.05572098938446585,
+      "var95_daily": -0.010050324837045507,
+      "cvar95_daily": -0.014837753912609017,
+      "mean_rel_frobenius_error": NaN
+    },
+    {
+      "year": 2025,
+      "strategy": "sample",
+      "n_days": 250,
+      "ann_return": 0.08146439558443304,
+      "ann_vol": 0.04634751369147834,
+      "sharpe_rf0": 1.757686423628188,
+      "max_drawdown": 0.023524464308939935,
+      "var95_daily": -0.003907095237249181,
+      "cvar95_daily": -0.0062290533348498146,
+      "mean_rel_frobenius_error": 1.3922538908412132
+    },
+    {
+      "year": 2025,
+      "strategy": "ledoit-wolf",
+      "n_days": 250,
+      "ann_return": 0.1159064176112151,
+      "ann_vol": 0.05045080420313979,
+      "sharpe_rf0": 2.2974146684464882,
+      "max_drawdown": 0.026448300259044214,
+      "var95_daily": -0.004345492575693742,
+      "cvar95_daily": -0.006520074705495044,
+      "mean_rel_frobenius_error": 1.2673318582611535
+    },
+    {
+      "year": 2025,
+      "strategy": "equal-weight",
+      "n_days": 250,
+      "ann_return": 0.21782919845869012,
+      "ann_vol": 0.12684368768707416,
+      "sharpe_rf0": 1.7173042067026543,
+      "max_drawdown": 0.11605905821721814,
+      "var95_daily": -0.010552860957677173,
+      "cvar95_daily": -0.01752428081420158,
+      "mean_rel_frobenius_error": NaN
+    },
+    {
+      "year": 2026,
+      "strategy": "sample",
+      "n_days": 215,
+      "ann_return": 0.004903903613998526,
+      "ann_vol": 0.04341176862255661,
+      "sharpe_rf0": 0.11296253918230077,
+      "max_drawdown": 0.04858388247158706,
+      "var95_daily": -0.004340200911065539,
+      "cvar95_daily": -0.006040279505730145,
+      "mean_rel_frobenius_error": 0.6144076381274833
+    },
+    {
+      "year": 2026,
+      "strategy": "ledoit-wolf",
+      "n_days": 215,
+      "ann_return": 0.033167107749019126,
+      "ann_vol": 0.053440759341186035,
+      "sharpe_rf0": 0.6206331676027984,
+      "max_drawdown": 0.044100182465032195,
+      "var95_daily": -0.005533593138636951,
+      "cvar95_daily": -0.008214652455802616,
+      "mean_rel_frobenius_error": 0.6112521923934993
+    },
+    {
+      "year": 2026,
+      "strategy": "equal-weight",
+      "n_days": 215,
+      "ann_return": 0.08533114882937512,
+      "ann_vol": 0.14355896006220684,
+      "sharpe_rf0": 0.5943979309434918,
+      "max_drawdown": 0.09270204656338826,
+      "var95_daily": -0.015743804591578005,
+      "cvar95_daily": -0.021315963509049223,
+      "mean_rel_frobenius_error": NaN
+    }
+  ],
+  "spy_realised_vol_by_year": {
+    "2020": 0.3364773971370043,
+    "2021": 0.12993916711043282,
+    "2022": 0.24259229879389324,
+    "2023": 0.13065051147699014,
+    "2024": 0.12584980665994094,
+    "2025": 0.19325916209547905,
+    "2026": 0.1549514548351491
+  },
+  "mean_weights": {
+    "sample": {
+      "SPY": 0.03823390412399835,
+      "QQQ": 0.007615391543017368,
+      "EFA": 0.016857222650233244,
+      "EEM": 0.010662592035595981,
+      "AGG": 0.8994103135227011,
+      "GLD": 0.027220576124454058,
+      "VNQ": 4.319083513642476e-18
+    },
+    "ledoit-wolf": {
+      "SPY": 0.06336845897718596,
+      "QQQ": 0.006795136906380047,
+      "EFA": 0.02253188697162074,
+      "EEM": 0.017028516810005327,
+      "AGG": 0.8184051500211896,
+      "GLD": 0.06824208719218564,
+      "VNQ": 0.003628763121432871
+    },
+    "equal-weight": {
+      "SPY": 0.1428571428571428,
+      "QQQ": 0.1428571428571428,
+      "EFA": 0.1428571428571428,
+      "EEM": 0.1428571428571428,
+      "AGG": 0.1428571428571428,
+      "GLD": 0.1428571428571428,
+      "VNQ": 0.1428571428571428
+    }
+  }
+}
